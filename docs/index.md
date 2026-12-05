@@ -14,18 +14,13 @@
 </div>
 <p class="uh-note">Java · C++ · Python · Go · AI Agent</p>
 </div>
-<div class="uh-term" aria-hidden="true">
-<div class="uh-term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">ueui — ~/posts</span></div>
-<div class="uh-term-body">
-<div class="uh-tl cmd"><span class="p">❯</span>ls -t posts | head -4</div>
-<div class="uh-tl out">智能体消息缓冲机制.md</div>
-<div class="uh-tl out">抢单接口压测过程.md</div>
-<div class="uh-tl out">压缩 Java 内存.md</div>
-<div class="uh-tl out">以目标为导向.md</div>
-<div class="uh-tl cmd"><span class="p">❯</span>ls market</div>
-<div class="uh-tl out">tools/  codedash/  recalltry/  whiteboard/</div>
-<div class="uh-tl cmd"><span class="p">❯</span><span class="cursor"></span></div>
-</div>
+<div class="uh-term" aria-label="可交互命令行">
+<div class="uh-term-bar"><span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span><span class="t" data-term-title>ueui — ~/posts</span><span class="uh-term-hint">help</span></div>
+<div class="uh-term-body" data-term-body role="log" aria-live="polite"></div>
+<form class="uh-term-row" data-term-form autocomplete="off">
+<span class="uh-term-prompt"><span class="tp-user">ueui</span><span class="tp-at">@</span><span class="tp-host">site</span><span class="tp-colon">:</span><span class="tp-path" data-term-path>~/posts</span><span class="tp-sym">❯</span></span>
+<input class="uh-term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="输入命令，例如 ls / cd / help">
+</form>
 </div>
 </div>
 </section>

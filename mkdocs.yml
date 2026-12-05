@@ -29,6 +29,7 @@ extra_javascript:
   - assets/js/water-grid.js
   - assets/js/theme-reveal.js
   - assets/js/home-reveal.js
+  - assets/js/home-terminal.js
   - assets/js/qa-scroll.js
 
 # 👇 左侧菜单栏（你可以自由增删）
@@ -56,6 +57,8 @@ nav:
       - 像写Java一样写C++: txt7.md
       - 像写Java/cpp一样写 Python: txt8.md
       - 像写Python一样写Go: txt9.md
+      - 算法浓缩（2025-10-01）: algo/concise.md
+      - 路径扩展集（2025-04-16）: algo/path-extension.md
 
 
 
