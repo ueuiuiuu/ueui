@@ -633,6 +633,14 @@ body, body * {
   margin: 0 !important;
 }
 
+/* --- 原文存档块：保留原有换行，但允许自动折行，避免长链接把页面撑宽 --- */
+.md-typeset .uh-verbatim pre,
+.md-typeset .uh-verbatim code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* --- Links --- */
 .md-typeset a {
   color: var(--md-default-fg-color--light) !important;
