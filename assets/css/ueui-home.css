@@ -23,10 +23,10 @@
              "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --uh-mono: 'Courier New', 'Consolas', ui-monospace, monospace;
   --uh-fg: #0d0d0d;
-  --uh-dim: rgba(13, 13, 13, .58);
+  --uh-dim: rgba(13, 13, 13, .62);
   --uh-line: rgba(13, 13, 13, .14);
   --uh-tint: rgba(13, 13, 13, .035);
-  --uh-paper: #f2efe7;
+  --uh-paper: #f7f7f7;
   --uh-paper-fg: #121212;
   --uh-ease: cubic-bezier(.22, 1, .36, 1);
   font-family: var(--uh-sans) !important;
@@ -34,7 +34,7 @@
 
 [data-md-color-scheme="slate"] .ueui-home {
   --uh-fg: #fafafa;
-  --uh-dim: rgba(250, 250, 250, .6);
+  --uh-dim: rgba(250, 250, 250, .72);
   --uh-line: rgba(250, 250, 250, .16);
   --uh-tint: rgba(250, 250, 250, .04);
   --uh-paper: #141414;
@@ -262,20 +262,49 @@
   color: var(--uh-dim) !important;
 }
 
-/* 终端小窗 */
+/* ---------- 首页终端（可交互命令行） ---------- */
 .ueui-home .uh-term {
+  /* 亮色主题配色 */
+  --tm-bg: #f6f8fa;
+  --tm-fg: #1f2328;
+  --tm-dim: #6e7781;
+  --tm-user: #0a7d32;
+  --tm-host: #0a7d32;
+  --tm-path: #0b57d0;
+  --tm-sym: #bf3989;
+  --tm-cmd: #0f766e;
+  --tm-flag: #bc4c00;
+  --tm-dir: #0b57d0;
+  --tm-file: #8250df;
+  --tm-err: #cf222e;
+  --tm-ok: #0a7d32;
+
   border: 1px solid var(--uh-line);
   border-radius: 12px;
-  background: var(--uh-tint);
+  background: var(--tm-bg);
   overflow: hidden;
   font-family: var(--uh-mono) !important;
   font-size: .68rem;
   line-height: 1.95;
   box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .5);
+  text-align: left;
 }
 
 [data-md-color-scheme="slate"] .uh-term {
-  background: rgba(0, 0, 0, .35);
+  --tm-bg: #0d1117;
+  --tm-fg: #c9d1d9;
+  --tm-dim: #8b949e;
+  --tm-user: #56d364;
+  --tm-host: #56d364;
+  --tm-path: #79c0ff;
+  --tm-sym: #ff7b72;
+  --tm-cmd: #d2a8ff;
+  --tm-flag: #ffa657;
+  --tm-dir: #79c0ff;
+  --tm-file: #d2a8ff;
+  --tm-err: #ff7b72;
+  --tm-ok: #56d364;
+  border-color: rgba(255, 255, 255, .12);
 }
 
 .ueui-home .uh-term-bar {
@@ -284,60 +313,170 @@
   gap: .32rem;
   padding: .5rem .7rem;
   border-bottom: 1px solid var(--uh-line);
+  user-select: none;
 }
 
 .ueui-home .uh-term-bar .dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  border: 1px solid var(--uh-dim);
+  border: 1px solid currentColor;
   display: block;
   flex: none;
 }
+
+.ueui-home .uh-term-bar .dot--r { color: #ff5f57; }
+.ueui-home .uh-term-bar .dot--y { color: #febc2e; }
+.ueui-home .uh-term-bar .dot--g { color: #28c840; }
 
 .ueui-home .uh-term-bar .t {
   margin-left: .4rem;
   font-size: .58rem;
   letter-spacing: .1em;
-  color: var(--uh-dim) !important;
-}
-
-.ueui-home .uh-term-body {
-  padding: .7rem .8rem .85rem;
-  color: var(--uh-fg) !important;
-}
-
-.ueui-home .uh-tl {
+  color: var(--tm-dim) !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.ueui-home .uh-tl .p {
-  color: var(--uh-dim) !important;
-  margin-right: .35rem;
+.ueui-home .uh-term-hint {
+  margin-left: auto;
+  padding: 0 .15rem .05rem .3rem;
+  font-size: .5rem;
+  letter-spacing: .14em;
+  color: var(--tm-dim) !important;
+  opacity: .7;
+  flex: none;
 }
 
-.ueui-home .uh-tl.cmd {
-  color: var(--uh-fg) !important;
+.ueui-home .uh-term-body {
+  padding: .7rem .8rem .15rem;
+  /* 高度按整行数算，避免最后一行被截一半 */
+  box-sizing: content-box;
+  max-height: 15.6em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--tm-fg) !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tm-dim) transparent;
 }
 
-.ueui-home .uh-tl.out {
-  color: var(--uh-dim) !important;
+.ueui-home .uh-term-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.ueui-home .uh-tl .cursor {
-  display: inline-block;
-  width: .5em;
-  height: 1em;
-  vertical-align: -.15em;
-  background: var(--uh-fg);
-  animation: uh-cursor 1.1s step-end infinite;
+.ueui-home .uh-term-body::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-@keyframes uh-cursor {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+.ueui-home .uh-term-body::-webkit-scrollbar-thumb {
+  background: var(--tm-dim) !important;
+  border-radius: 999px;
+  opacity: .5;
+}
+
+.ueui-home .uh-tl {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ls 的普通列表：按条目排，避免中文文件名被折断 */
+.ueui-home .uh-ls {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15em;
+  row-gap: .08em;
+}
+
+.ueui-home .uh-ls > a {
+  flex: none;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.ueui-home .uh-term-row {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .35rem .8rem .7rem;
+  margin: 0;
+}
+
+.ueui-home .uh-term-prompt {
+  flex: none;
+  white-space: nowrap;
+}
+
+.ueui-home .tp-user,
+.ueui-home .tp-host { color: var(--tm-user) !important; }
+
+.ueui-home .tp-at,
+.ueui-home .tp-colon { color: var(--tm-dim) !important; }
+
+.ueui-home .tp-path { color: var(--tm-path) !important; }
+
+.ueui-home .tp-sym {
+  color: var(--tm-sym) !important;
+  margin: 0 .45rem 0 .35rem;
+}
+
+.ueui-home .uh-term:focus-within {
+  border-color: var(--tm-path);
+}
+
+.ueui-home .uh-term-input {
+  flex: 1 1 auto;
+  min-width: 3rem;
+  margin: 0;
+  padding: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--tm-cmd) !important;
+  font-family: var(--uh-mono) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  caret-color: var(--tm-sym);
+}
+
+.ueui-home .uh-term-input::placeholder {
+  color: var(--tm-dim);
+  opacity: .7;
+}
+
+.ueui-home .o-cmd { color: var(--tm-cmd) !important; }
+.ueui-home .o-dim { color: var(--tm-dim) !important; }
+.ueui-home .o-err { color: var(--tm-err) !important; }
+.ueui-home .o-ok { color: var(--tm-ok) !important; }
+.ueui-home .o-flag { color: var(--tm-flag) !important; }
+.ueui-home .o-file { color: var(--tm-file) !important; }
+.ueui-home .o-dir {
+  color: var(--tm-dir) !important;
+  border-bottom: none !important;
+  cursor: pointer;
+}
+.ueui-home .o-file { cursor: pointer; }
+
+.ueui-home .o-dir:hover,
+.ueui-home .o-file:hover { text-decoration: underline; }
+
+.ueui-home .uh-term ::selection {
+  background: rgba(88, 166, 255, .3);
+  color: inherit;
+}
+
+@media (max-width: 40em) {
+  .ueui-home .uh-term {
+    /* 手机上字号取 16px，避免 iOS 聚焦输入框时自动缩放页面 */
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  .ueui-home .uh-term-bar .t { font-size: .62rem; }
+  .ueui-home .uh-term-body { max-height: 10.2em; }
 }
 
 /* ---------- 数据带 ---------- */
